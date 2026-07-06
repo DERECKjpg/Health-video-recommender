@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trusted Health Video Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 2rem; background: #f8f8f8; }
+    input, button { padding: 0.5rem; font-size: 1rem; }
+    #results { margin-top: 2rem; }
+    .video { margin-bottom: 1rem; }
+    a { color: #0077cc; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Search Trusted Health Videos</h1>
+  <input type="text" id="query" placeholder="e.g. throat pain, fever..." />
+  <button onclick="searchVideos()">Search</button>
+  <div id="results"></div>
+
+  <script>
+    async function searchVideos() {
+      const query = document.getElementById('query').value;
+      const resDiv = document.getElementById('results');
+      resDiv.innerHTML = "Loading...";
+
+      try {
+        const response = await fetch(`http://127.0.0.1:8000/trusted?query=${encodeURIComponent(query)}`);
+        const data = await response.json();
+        resDiv.innerHTML = "";
+
+        if (data.length === 0) {
+          resDiv.innerHTML = "No videos found.";
+          return;
+        }
+
+        data.forEach(video => {
+          const link = document.createElement('a');
+          link.href = `https://www.youtube.com/watch?v=${video.videoId}`;
+          link.target = "_blank";
+          link.innerText = video.title;
+
+          const div = document.createElement('div');
+          div.className = "video";
+          div.appendChild(link);
+
+          resDiv.appendChild(div);
+        });
+      } catch (err) {
+        resDiv.innerHTML = "Error fetching videos.";
+      }
+    }
+  </script>
+</body>
+</html>
