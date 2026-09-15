@@ -26,5 +26,3 @@ It uses a **whitelisted set of verified medical channels**, trust scoring, and t
 
 ---
 
-## 📁 Project Structure
-# Health-video-recommender
